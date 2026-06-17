@@ -183,29 +183,3 @@ git pull
 - временный snapshot для открытия Gantt-отчета в `chrome.storage.session`.
 
 Расширение обращается к Jira от имени текущей браузерной сессии и использует стандартные cookies Jira. Отдельные логины, пароли или токены в расширении не хранятся.
-
-## Разработка
-
-Если нужно собрать расширение из исходников:
-
-```sh
-npm install
-npm run test
-npm run typecheck
-npm run build
-```
-
-После `npm run build` готовое расширение будет в папке `dist`.
-
-Для локальной разработки:
-
-```sh
-npm run dev
-```
-
-Основные входные точки:
-
-- `src/content.ts` — логика, которая работает на страницах Jira;
-- `src/background.ts` — service worker расширения;
-- `src/options.ts` — страница настроек;
-- `src/gantt/*` — Gantt forecast report.
