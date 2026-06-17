@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jira Swimlane Highlighter</title>
+    <script type="module" crossorigin src="/assets/options.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/assets/settings-CqH53z3W.js">
+    <link rel="stylesheet" crossorigin href="/assets/options-c348HdoQ.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <div>
+          <h1>Jira Swimlane Highlighter</h1>
+          <p>Configure Jira boards and the swimlane title highlight color.</p>
+        </div>
+        <button class="secondary-action" id="add-board" type="button">Add board</button>
+      </header>
+
+      <form id="settings-form" novalidate>
+        <section class="toolbar" aria-label="Global settings">
+          <label class="color-field">
+            <span>Highlight color</span>
+            <input id="highlight-color" name="highlightColor" type="color" />
+          </label>
+          <label class="number-field">
+            <span>Gantt history, months</span>
+            <input id="gantt-history-months" name="ganttHistoryMonths" type="number" min="1" max="52" step="1" />
+          </label>
+          <output id="status" role="status"></output>
+        </section>
+
+        <section class="boards-section" aria-label="Jira boards">
+          <div class="boards-header">
+            <span>Name</span>
+            <span>Board URL</span>
+            <span>Board ID</span>
+            <span>Enabled</span>
+            <span></span>
+          </div>
+          <div id="boards-list"></div>
+        </section>
+
+        <footer class="form-actions">
+          <button class="primary-action" type="submit">Save settings</button>
+        </footer>
+      </form>
+    </main>
+
+    <template id="board-row-template">
+      <fieldset class="board-row">
+        <input name="name" type="text" placeholder="Delivery board" autocomplete="off" />
+        <input name="boardUrl" type="url" placeholder="https://jira.example/secure/RapidBoard.jspa?rapidView=42" />
+        <input name="boardId" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="42" />
+        <label class="toggle-field">
+          <input name="enabled" type="checkbox" />
+          <span>Enabled</span>
+        </label>
+        <button class="remove-action" type="button">Remove</button>
+        <p class="row-error" aria-live="polite"></p>
+      </fieldset>
+    </template>
+
+  </body>
+</html>

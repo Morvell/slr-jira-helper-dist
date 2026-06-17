@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "SLR Jira Helper",
+  "version": "0.1.0",
+  "description": "Highlights Jira Data Center swimlane names when all visible issues in the swimlane are flagged.",
+  "minimum_chrome_version": "114",
+  "action": {
+    "default_title": "SLR Jira Helper"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["scripting", "storage"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"]
+}
