@@ -6,15 +6,15 @@
     <title>Jira Swimlane Highlighter</title>
     <script type="module" crossorigin src="/assets/options.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="/assets/settings-CqH53z3W.js">
-    <link rel="stylesheet" crossorigin href="/assets/options-c348HdoQ.css">
+    <link rel="modulepreload" crossorigin href="/assets/settings-DJCVaPGQ.js">
+    <link rel="stylesheet" crossorigin href="/assets/options-b8LyonYb.css">
   </head>
   <body>
     <main class="page-shell">
       <header class="page-header">
         <div>
           <h1>Jira Swimlane Highlighter</h1>
-          <p>Configure Jira boards and the swimlane title highlight color.</p>
+          <p>Configure Jira boards and swimlane highlight colors.</p>
         </div>
         <button class="secondary-action" id="add-board" type="button">Add board</button>
       </header>
@@ -24,6 +24,10 @@
           <label class="color-field">
             <span>Highlight color</span>
             <input id="highlight-color" name="highlightColor" type="color" />
+          </label>
+          <label class="color-field">
+            <span>Int1C highlight color</span>
+            <input id="int1c-highlight-color" name="int1cHighlightColor" type="color" />
           </label>
           <label class="number-field">
             <span>Gantt history, months</span>
@@ -59,6 +63,15 @@
           <span>Enabled</span>
         </label>
         <button class="remove-action" type="button">Remove</button>
+        <label class="swimlane-exclusions-field">
+          <span>Excluded Int1C swimlanes</span>
+          <textarea
+            name="excludedInt1cSwimlaneNames"
+            rows="3"
+            placeholder="Shared&#10;Operations"
+          ></textarea>
+          <small>One exact swimlane name per line.</small>
+        </label>
         <p class="row-error" aria-live="polite"></p>
       </fieldset>
     </template>
